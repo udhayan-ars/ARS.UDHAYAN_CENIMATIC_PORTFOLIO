@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ARS UDHAYAN — Futuristic Cyber Hacker World &amp; 3D Drone Command Center</title>
+<meta name="description" content="Futuristic 3D Cybersecurity Portfolio & SOC Drone Command Center of ARS UDHAYAN — Aspiring SOC Analyst and Cyber Forensics Specialist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060b18;
+    --bg-alt: #0a1329;
+    --panel-bg: rgba(10, 20, 44, 0.76);
+    --panel-border: rgba(0, 240, 255, 0.24);
+    --panel-glow: rgba(0, 240, 255, 0.12);
+    --cyan: #00f0ff;
+    --cyan-dim: #0284c7;
+    --blue: #38bdf8;
+    --purple: #a855f7;
+    --purple-dim: #6b21a8;
+    --magenta: #ec4899;
+    --green: #10b981;
+    --green-glow: rgba(16, 185, 129, 0.4);
+    --amber: #f59e0b;
+    --danger: #ef4444;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --line: rgba(56, 189, 248, 0.18);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    overflow: hidden; overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media(hover:hover) and (pointer:fine){
+    body.has-cursor, body.has-cursor * { cursor: none !important; }
+  }
+
+  #canvas-wrap { position: fixed; inset: 0; z-index: 1; }
+  canvas { display: block; touch-action: none; }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ---------- Top Cyber Navigation Bar ---------- */
+  #cyber-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    height: 62px; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(6, 12, 28, 0.88) 0%, rgba(6, 12, 28, 0.4) 80%, transparent 100%);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(0, 240, 255, 0.14);
+    transform: translateY(-100%); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #cyber-nav.visible { transform: translateY(0); }
+
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
+  }
+  .nav-drone-icon {
+    width: 28px; height: 28px; border-radius: 6px;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(168, 85, 247, 0.2));
+    border: 1px solid var(--cyan); display: flex; align-items: center; justify-content: center;
+    color: var(--cyan); font-size: 13px; font-weight: 700;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+  }
+  .nav-title { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: var(--cyan); }
+  .nav-sub { font-size: 9.5px; color: var(--text-muted); letter-spacing: 0.8px; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0;
+  }
+  .nav-btn {
+    all: unset; cursor: pointer; padding: 6px 12px; font-size: 11px;
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 1px;
+    color: var(--text-muted); border-radius: 4px; transition: all 0.2s ease;
+  }
+  .nav-btn:hover { color: var(--cyan); background: rgba(0, 240, 255, 0.08); }
+  .nav-btn.active { color: #fff; background: rgba(0, 240, 255, 0.16); border: 1px solid rgba(0, 240, 255, 0.4); }
+
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .btn-resume {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 14px; border-radius: 5px;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(168, 85, 247, 0.15));
+    border: 1px solid var(--cyan); color: #fff;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 1px; text-decoration: none;
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+    transition: all 0.25s ease;
+  }
+  .btn-resume:hover {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.35), rgba(168, 85, 247, 0.35));
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.5); transform: translateY(-1px);
+  }
+
+  @media(max-width: 960px){ .nav-links { display: none; } }
+
+  /* ---------- Hero Entry Gate / "IDENTIFY YOURSELF" ---------- */
+  #boot {
+    position: fixed; inset: 0; z-index: 100;
+    background: radial-gradient(circle at center, #0a142c 0%, #060b18 70%, #03060c 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; padding: 24px; text-align: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #boot.fade-out { opacity: 0; pointer-events: none; visibility: hidden; }
+
+  .boot-container {
+    width: min(480px, 92vw); background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px; padding: 32px 28px;
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.15), inset 0 0 20px rgba(0, 240, 255, 0.05);
+    backdrop-filter: blur(14px); position: relative; overflow: hidden;
+  }
+  .boot-scan-line {
+    position: absolute; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    animation: scanPulse 2.4s ease-in-out infinite; opacity: 0.65;
+  }
+  @keyframes scanPulse { 0% { top: 0; } 100% { top: 100%; } }
+
+  .boot-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 2.5px;
+    color: var(--cyan); background: rgba(0, 240, 255, 0.1);
+    border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 4px;
+    padding: 4px 10px; margin-bottom: 14px;
+  }
+  .boot-logo {
+    font-size: clamp(22px, 5.5vw, 32px); font-weight: 700;
+    letter-spacing: 2px; color: #fff; margin: 0 0 8px;
+  }
+  .boot-logo span { color: var(--cyan); text-shadow: 0 0 16px var(--cyan); }
+  .boot-sub {
+    font-size: 13px; color: var(--text-muted); line-height: 1.6; margin: 0 auto 20px;
+    max-width: 380px;
+  }
+
+  .boot-barwrap {
+    width: 100%; height: 4px; background: rgba(56, 189, 248, 0.12);
+    border-radius: 2px; position: relative; overflow: hidden; margin-bottom: 8px;
+  }
+  .boot-bar {
+    position: absolute; left: 0; top: 0; height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    box-shadow: 0 0 10px var(--cyan); transition: width 0.15s linear;
+  }
+  .boot-pct { font-size: 11px; color: var(--cyan); letter-spacing: 1.5px; margin-bottom: 14px; }
+
+  /* Entry Identity Form */
+  .identity-box {
+    margin-top: 14px; text-align: left; display: none;
+    animation: fadeIn 0.4s ease forwards;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .identity-label {
+    display: block; font-size: 10px; letter-spacing: 1.5px; color: var(--blue);
+    margin-bottom: 8px; font-weight: 600;
+  }
+  .identity-input-wrap {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(4, 9, 20, 0.85); border: 1px solid rgba(0, 240, 255, 0.35);
+    border-radius: 6px; padding: 10px 14px; transition: all 0.2s ease;
+  }
+  .identity-input-wrap:focus-within {
+    border-color: var(--cyan); box-shadow: 0 0 16px rgba(0, 240, 255, 0.3);
+  }
+  .identity-prompt { color: var(--cyan); font-weight: 700; font-size: 14px; }
+  .identity-input {
+    background: transparent; border: none; outline: none; width: 100%;
+    color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 13.5px;
+  }
+  .identity-input::placeholder { color: rgba(148, 163, 184, 0.45); }
+
+  .boot-startbtn {
+    width: 100%; margin-top: 16px; padding: 14px 20px;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(168, 85, 247, 0.22));
+    border: 1px solid var(--cyan); border-radius: 6px; color: #fff;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700;
+    letter-spacing: 2px; cursor: pointer; display: none;
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.25);
+    transition: all 0.25s ease;
+  }
+  .boot-startbtn:hover {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.4), rgba(168, 85, 247, 0.4));
+    box-shadow: 0 0 24px rgba(0, 240, 255, 0.5); transform: translateY(-1px);
+  }
+  .boot-error {
+    color: var(--danger); font-size: 11px; margin-top: 8px; display: none; letter-spacing: 0.5px;
+  }
+  .boot-hint {
+    font-size: 10px; color: var(--text-dim); margin-top: 14px; letter-spacing: 0.5px; display: none;
+  }
+
+  /* Welcome Banner */
+  #welcome-banner {
+    position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-20px);
+    z-index: 50; background: var(--panel-bg);
+    border: 1px solid var(--cyan); border-radius: 8px;
+    padding: 10px 22px; backdrop-filter: blur(12px);
+    box-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
+    display: flex; align-items: center; gap: 10px;
+    opacity: 0; pointer-events: none; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #welcome-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #welcome-banner .wb-icon { color: var(--green); font-size: 15px; }
+  #welcome-banner .wb-text { font-size: 12.5px; font-weight: 600; color: #fff; }
+  #welcome-banner .wb-name { color: var(--cyan); font-weight: 700; }
+
+  /* ---------- Holographic HUD ---------- */
+  #hud {
+    position: fixed; inset: 0; pointer-events: none; z-index: 20;
+    opacity: 0; transition: opacity 0.8s ease;
+  }
+  #hud.show { opacity: 1; }
+
+  /* Top Left Profile Widget */
+  .hud-top-left {
+    position: absolute; top: 76px; left: 18px; pointer-events: auto;
+    padding: 12px 16px; background: var(--panel-bg);
+    border: 1px solid var(--panel-border); border-radius: 8px;
+    backdrop-filter: blur(10px); box-shadow: 0 0 20px var(--panel-glow);
+    max-width: 320px;
+  }
+  .hud-top-left .hud-badge-tag {
+    font-size: 9px; letter-spacing: 2px; color: var(--blue); margin-bottom: 4px;
+  }
+  .hud-top-left .name {
+    font-size: 15px; font-weight: 700; letter-spacing: 1.5px;
+    background: linear-gradient(90deg, #fff, var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hud-top-left .role { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Top Right Telemetry & Visitor Counter */
+  .hud-top-right {
+    position: absolute; top: 76px; right: 18px; pointer-events: auto;
+    display: flex; gap: 10px; align-items: stretch;
+  }
+  .hud-counter-box {
+    padding: 10px 14px; background: var(--panel-bg);
+    border: 1px solid var(--panel-border); border-radius: 8px;
+    backdrop-filter: blur(10px); box-shadow: 0 0 20px var(--panel-glow);
+    text-align: right; min-width: 140px;
+  }
+  .hud-counter-box .lbl {
+    font-size: 9px; color: var(--text-muted); letter-spacing: 1.5px; display: flex; align-items: center; justify-content: flex-end; gap: 5px;
+  }
+  .hud-counter-box .val {
+    font-size: 17px; font-weight: 700; color: var(--cyan);
+    letter-spacing: 1.5px; margin-top: 3px;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+  }
+  .hud-counter-box .status-pill {
+    font-size: 8.5px; color: var(--green); margin-top: 3px; letter-spacing: 0.8px;
+  }
+  .status-dot {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green); box-shadow: 0 0 8px var(--green);
+    animation: statusBlink 1.8s infinite;
+  }
+  @keyframes statusBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  /* Minimap */
+  #minimap-wrap {
+    position: absolute; top: 154px; right: 18px; pointer-events: auto;
+    background: var(--panel-bg); border: 1px solid var(--panel-border);
+    border-radius: 8px; padding: 6px; box-shadow: 0 0 20px var(--panel-glow);
+    backdrop-filter: blur(10px);
+  }
+  #minimap { width: 130px; height: 130px; display: block; border-radius: 4px; }
+
+  /* Quick Navigation Menu */
+  #quicknav {
+    position: absolute; top: 154px; right: 168px; pointer-events: auto;
+    display: flex; flex-direction: column; gap: 4px;
+    background: var(--panel-bg); border: 1px solid var(--panel-border);
+    border-radius: 8px; padding: 8px; backdrop-filter: blur(10px);
+  }
+  #quicknav button {
+    all: unset; box-sizing: border-box; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 1px;
+    color: var(--text-muted); padding: 5px 12px 5px 8px; border-radius: 4px;
+    position: relative; transition: all 0.2s ease;
+  }
+  #quicknav button .num { color: var(--cyan-dim); font-size: 9px; font-weight: 600; }
+  #quicknav button:hover { color: #fff; background: rgba(0, 240, 255, 0.1); }
+  #quicknav button.done { color: var(--cyan); }
+  #quicknav button.done .num { color: var(--cyan); }
+  @media(max-width: 920px){ #quicknav { display: none; } }
+
+  /* SOC Radar / Status Console Widget */
+  #soc-console {
+    position: absolute; top: 164px; left: 18px; pointer-events: auto;
+    background: var(--panel-bg); border: 1px solid var(--panel-border);
+    border-radius: 8px; padding: 12px 14px; backdrop-filter: blur(10px);
+    width: 210px; box-shadow: 0 0 20px var(--panel-glow);
+  }
+  .soc-header {
+    font-size: 9.5px; font-weight: 700; letter-spacing: 2px;
+    color: var(--cyan); border-bottom: 1px solid var(--line);
+    padding-bottom: 6px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .soc-row {
+    display: flex; justify-content: space-between; font-size: 10px;
+    color: var(--text-muted); padding: 2px 0; letter-spacing: 0.5px;
+  }
+  .soc-row b { color: var(--cyan); font-weight: 600; }
+  .soc-row b.green { color: var(--green); }
+  .soc-row b.purple { color: var(--purple); }
+  .soc-note { font-size: 8px; color: var(--text-dim); margin-top: 6px; letter-spacing: 0.5px; }
+  @media(max-width: 768px){ #soc-console { display: none; } }
+
+  /* Bottom HUD Controls */
+  .hud-bottom {
+    position: absolute; bottom: 18px; left: 18px; right: 18px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 12px; pointer-events: none;
+  }
+  .hud-hint {
+    padding: 10px 14px; background: var(--panel-bg);
+    border: 1px solid var(--panel-border); border-radius: 6px;
+    font-size: 11px; color: var(--text-muted); letter-spacing: 0.6px;
+    backdrop-filter: blur(10px); pointer-events: auto;
+  }
+  .hud-hint b { color: var(--cyan); font-weight: 600; }
+
+  /* Touch Navigation Pad */
+  #touch-controls {
+    display: none; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 44px);
+    gap: 6px; pointer-events: auto;
+  }
+  #touch-controls button {
+    background: var(--panel-bg); border: 1px solid var(--panel-border);
+    color: var(--cyan); font-size: 15px; border-radius: 6px; cursor: pointer;
+  }
+  #touch-controls button:active { background: rgba(0, 240, 255, 0.25); }
+  .tc-fwd   { grid-column: 2; grid-row: 1; }
+  .tc-left  { grid-column: 1; grid-row: 2; }
+  .tc-back  { grid-column: 2; grid-row: 2; }
+  .tc-right { grid-column: 3; grid-row: 2; }
+
+  /* ---------- Holographic Dossier Modal Card ---------- */
+  #card-layer {
+    position: fixed; inset: 0; z-index: 50; display: none;
+    align-items: center; justify-content: center;
+    background: rgba(3, 8, 20, 0.65); backdrop-filter: blur(8px);
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  #card-layer.open { display: flex; opacity: 1; }
+
+  #card {
+    position: relative; width: min(640px, 92vw); max-height: 85vh;
+    background: radial-gradient(circle at top left, rgba(14, 28, 60, 0.94), rgba(6, 12, 28, 0.95));
+    border: 1px solid var(--cyan); border-radius: 12px;
+    box-shadow: 0 0 35px rgba(0, 240, 255, 0.25), inset 0 0 20px rgba(0, 240, 255, 0.05);
+    display: flex; flex-direction: column; overflow: hidden;
+    transform: scale(0.94) translateY(10px); opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  }
+  #card-layer.open #card { transform: scale(1) translateY(0); opacity: 1; }
+
+  .card-head {
+    padding: 16px 20px; border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(0, 240, 255, 0.04);
+  }
+  .card-head .tag { font-size: 11px; font-weight: 700; color: var(--cyan); letter-spacing: 2px; }
+  .card-head .status {
+    font-size: 10px; color: var(--green); letter-spacing: 1px;
+    background: rgba(16, 185, 129, 0.12); padding: 3px 8px; border-radius: 4px;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+  .card-head .close-btn {
+    all: unset; cursor: pointer; color: var(--text-muted); font-size: 16px;
+    padding: 4px 8px; border-radius: 4px; transition: all 0.2s ease;
+  }
+  .card-head .close-btn:hover { color: #fff; background: rgba(239, 68, 68, 0.2); }
+
+  .card-body {
+    padding: 22px 24px; overflow-y: auto; color: var(--text);
+    font-size: 13.5px; line-height: 1.65;
+  }
+  .card-title {
+    font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-title .id { font-size: 10px; color: var(--blue); font-weight: 500; letter-spacing: 1px; }
+
+  .group-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+    color: var(--cyan); letter-spacing: 1.5px; margin: 16px 0 8px; text-transform: uppercase;
+  }
+  .group-label:first-of-type { margin-top: 4px; }
+  .chiprow { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .chip {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text);
+    background: rgba(14, 28, 60, 0.7); border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 4px; padding: 4px 9px; letter-spacing: 0.3px;
+    transition: all 0.2s ease;
+  }
+  .chip:hover { border-color: var(--cyan); background: rgba(0, 240, 255, 0.12); color: #fff; }
+
+  .entry {
+    border-left: 2px solid var(--blue); padding-left: 14px; margin-bottom: 16px;
+    background: rgba(14, 28, 60, 0.35); padding: 10px 14px; border-radius: 0 6px 6px 0;
+  }
+  .entry .etitle { font-size: 14.5px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+  .entry .emeta { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--blue); margin-bottom: 6px; letter-spacing: 0.6px; }
+
+  a.linkline {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text);
+    text-decoration: none; border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 6px; padding: 10px 14px; margin-bottom: 8px;
+    background: rgba(14, 28, 60, 0.4); transition: all 0.2s ease;
+  }
+  a.linkline span.k { color: var(--text-muted); letter-spacing: 1px; }
+  a.linkline span.v { color: var(--cyan); font-weight: 500; }
+  a.linkline:hover { border-color: var(--cyan); background: rgba(0, 240, 255, 0.12); color: #fff; }
+
+  /* Direct SOC Dispatch Form in Contact Node */
+  .dispatch-box {
+    margin-top: 18px; border: 1px solid var(--purple);
+    background: linear-gradient(135deg, rgba(107, 33, 168, 0.15), rgba(14, 28, 60, 0.7));
+    border-radius: 8px; padding: 16px; box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+  }
+  .dispatch-title {
+    font-size: 11px; letter-spacing: 2px; color: var(--purple); font-weight: 700;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+  }
+  .dispatch-form { display: flex; flex-direction: column; gap: 10px; }
+  .dispatch-input {
+    width: 100%; background: rgba(4, 9, 20, 0.85); border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 6px; color: #fff; padding: 9px 12px; font-size: 12px;
+    font-family: 'JetBrains Mono', monospace; outline: none; box-sizing: border-box;
+    transition: all 0.2s ease;
+  }
+  .dispatch-input:focus { border-color: var(--purple); box-shadow: 0 0 12px rgba(168, 85, 247, 0.3); }
+  textarea.dispatch-input { resize: vertical; min-height: 65px; }
+  .dispatch-btn {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(236, 72, 153, 0.25));
+    border: 1px solid var(--purple); border-radius: 6px; color: #fff;
+    padding: 10px 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    font-weight: 700; letter-spacing: 1.5px; cursor: pointer; transition: all 0.25s ease;
+  }
+  .dispatch-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.45), rgba(236, 72, 153, 0.45));
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.4);
+  }
+  .dispatch-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .dispatch-status { font-size: 10.5px; letter-spacing: 0.8px; margin-top: 6px; font-family: 'JetBrains Mono', monospace; }
+  .dispatch-status.pending { color: var(--cyan); }
+  .dispatch-status.ok { color: var(--green); }
+  .dispatch-status.err { color: var(--danger); }
+
+  /* Custom Neon Cursor */
+  #cursor {
+    position: fixed; top: 0; left: 0; z-index: 200; pointer-events: none;
+    width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+    background: var(--cyan); box-shadow: 0 0 12px 2px var(--cyan);
+    transform: translate3d(0,0,0);
+    transition: width 0.15s ease, height 0.15s ease, margin 0.15s ease, background 0.15s ease;
+  }
+  #cursor-ring {
+    position: fixed; top: 0; left: 0; z-index: 200; pointer-events: none;
+    width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%;
+    border: 1px solid rgba(0, 240, 255, 0.6);
+    transition: width 0.2s cubic-bezier(0.16,1,0.3,1), height 0.2s cubic-bezier(0.16,1,0.3,1),
+                margin 0.2s cubic-bezier(0.16,1,0.3,1), border-color 0.2s ease;
+  }
+  #cursor.hover { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--purple); }
+  #cursor-ring.hover { width: 52px; height: 52px; margin: -26px 0 0 -26px; border-color: var(--purple); }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+</style>
+</head>
+<body>
+
+<h2 class="sr-only">Futuristic 3D Cybersecurity Portfolio and SOC Drone Command Center of ARS UDHAYAN — Aspiring SOC Analyst & Cyber Forensics Specialist.</h2>
+
+<div id="canvas-wrap"></div>
+
+<!-- Top Navigation Bar -->
+<nav id="cyber-nav">
+  <a href="#" class="nav-brand" id="navBrand">
+    <div class="nav-drone-icon">⌘</div>
+    <div>
+      <div class="nav-title mono">ARS UDHAYAN</div>
+      <div class="nav-sub mono">SOC DRONE RECON // MATRIX 2.0</div>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><button class="nav-btn" data-target="profile">ABOUT</button></li>
+    <li><button class="nav-btn" data-target="skills">SKILLS</button></li>
+    <li><button class="nav-btn" data-target="training">TRAINING</button></li>
+    <li><button class="nav-btn" data-target="projects">PROJECTS</button></li>
+    <li><button class="nav-btn" data-target="certs">CERTS</button></li>
+    <li><button class="nav-btn" data-target="education">EDUCATION</button></li>
+    <li><button class="nav-btn" data-target="achievements">ACHIEVEMENTS</button></li>
+    <li><button class="nav-btn" data-target="contact">CONTACT</button></li>
+  </ul>
+
+  <div class="nav-actions">
+    <a href="ARS_UDHAYAN_Resume.pdf" download="ARS_Udhayan_SOC_Analyst_Resume.pdf" class="btn-resume" id="navResumeBtn">
+      <span>📄</span> DOWNLOAD RESUME
+    </a>
+  </div>
+</nav>
+
+<!-- Hero / "IDENTIFY YOURSELF" Gate -->
+<div id="boot">
+  <div class="boot-container">
+    <div class="boot-scan-line"></div>
+    <div class="boot-tag mono">// CYBER WORLD ACCESS PROTOCOL</div>
+    <div class="boot-logo mono">SOC<span>://</span>COMMAND</div>
+    <div class="boot-sub">Futuristic 3D Cyber Recon Environment — Steer the scanning drone across the cyber matrix to access security intelligence nodes.</div>
+
+    <div class="boot-barwrap"><div class="boot-bar" id="bootbar"></div></div>
+    <div class="boot-pct mono" id="bootpct">INITIALIZING DRONE RECON MATRIX… 0%</div>
+
+    <!-- Identity Verification Input -->
+    <div class="identity-box mono" id="identityBox">
+      <label for="operatorNameInput" class="identity-label">IDENTIFY YOURSELF // ENTER OPERATOR CALLSIGN:</label>
+      <div class="identity-input-wrap">
+        <span class="identity-prompt">&gt;</span>
+        <input type="text" id="operatorNameInput" class="identity-input" placeholder="Enter your name or organization..." maxlength="60" autocomplete="off" />
+      </div>
+      <div class="boot-error mono" id="bootError">⚠ OPERATOR NAME IS REQUIRED TO ACCESS THE CYBER WORLD</div>
+      <button type="button" class="boot-startbtn mono" id="enterBtn" onclick="handleEntry(event)">ENTER THE CYBER WORLD ➔</button>
+    </div>
+
+    <div class="boot-hint mono" id="boothint">DRIVE RECON DRONE WITH WASD / ARROW KEYS • CLICK NODES ON MAP TO SCAN</div>
+  </div>
+</div>
+
+<!-- Welcome Notification Toast -->
+<div id="welcome-banner" class="mono">
+  <span class="wb-icon">🟢</span>
+  <span class="wb-text">[ACCESS GRANTED] Welcome, <span class="wb-name" id="wbName">Operator</span>. Command center online.</span>
+</div>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Holographic HUD -->
+<div id="hud">
+  <!-- Profile HUD -->
+  <div class="hud-top-left">
+    <div class="hud-badge-tag mono">OPERATOR PROFILE</div>
+    <div class="name mono">ARS UDHAYAN</div>
+    <div class="role">SOC L1 / CYBER FORENSICS ANALYST (IN TRAINING)</div>
+  </div>
+
+  <!-- Persistent Visitor Counter & Scanned Progress -->
+  <div class="hud-top-right">
+    <div class="hud-counter-box mono">
+      <div class="lbl"><span class="status-dot"></span> CYBER VISITORS</div>
+      <div class="val" id="hudVisitorNum">#----</div>
+      <div class="status-pill">SYSTEM ONLINE 🟢</div>
+    </div>
+    <div class="hud-counter-box mono">
+      <div class="lbl">NODES SCANNED</div>
+      <div class="val" id="progressval" style="color: var(--blue);">0 / 8</div>
+      <div class="status-pill" style="color: var(--blue);">RECON ACTIVE</div>
+    </div>
+  </div>
+
+  <!-- Minimap -->
+  <div id="minimap-wrap">
+    <canvas id="minimap" width="130" height="130"></canvas>
+  </div>
+
+  <!-- Quick Navigation -->
+  <div id="quicknav" class="mono"></div>
+
+  <!-- SOC Dashboard Console -->
+  <div id="soc-console" class="mono">
+    <div class="soc-header"><span>SOC MONITOR</span><span style="color:var(--green)">LIVE</span></div>
+    <div class="soc-row"><span>SIEM</span><b class="green">WAZUH</b></div>
+    <div class="soc-row"><span>EDR</span><b class="purple">SOPHOS</b></div>
+    <div class="soc-row"><span>IDS/IPS</span><b>SNORT</b></div>
+    <div class="soc-row"><span>PACKETS</span><b>WIRESHARK</b></div>
+    <div class="soc-row"><span>CLOUD</span><b class="green">AWS</b></div>
+    <div class="soc-row"><span>FORENSICS</span><b class="purple">LAB READY</b></div>
+    <div class="soc-note">// PORTFOLIO CAPABILITY MATRIX</div>
+  </div>
+
+  <!-- Bottom Hint & Touch Controls -->
+  <div class="hud-bottom">
+    <div class="hud-hint mono">
+      FLY DRONE INTO A NODE OR CLICK QUICK-NAV • <b>C</b> CONTROLS • <b>R</b> RESET CAMERA
+    </div>
+    <div id="touch-controls">
+      <button class="tc-fwd" id="tc-fwd">▲</button>
+      <button class="tc-left" id="tc-left">◀</button>
+      <button class="tc-back" id="tc-back">▼</button>
+      <button class="tc-right" id="tc-right">▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- Holographic Card Modal -->
+<div id="card-layer">
+  <div id="card">
+    <div class="card-head">
+      <div class="tag mono" id="cardtag">NODE // INTELLIGENCE</div>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div class="status mono" id="cardstatus">STATUS: ACTIVE</div>
+        <button class="close-btn" id="cardclose" aria-label="Close dossier">✕</button>
+      </div>
+    </div>
+    <div class="card-body" id="cardbody"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+
+/* ============================================================
+   PORTFOLIO DATA — Comprehensive & Preserved
+   ============================================================ */
+var NODES = [
+  {
+    id: 'profile', label: 'PROFILE', angle: 0, status: 'VERIFIED',
+    build: function(){
+      return '<div class="card-title">Professional Summary<span class="id">NODE // PROFILE.LOG</span></div>'+
+        '<p>Aspiring SOC L1 Analyst &amp; Future Cyber Forensics Specialist with hands-on training in SIEM (Wazuh), EDR (Sophos), network traffic investigation, and digital forensics incident response.</p>'+
+        '<p>Skilled in analyzing security telemetry using Wazuh, Snort, Wireshark and tcpdump, with practical knowledge of the MITRE ATT&CK framework, Windows Event Logs, firewall rulesets, and access control models. Familiar with AWS security services including IAM, VPC, EC2, S3, CloudTrail and CloudWatch.</p>'+
+        '<p>Hands-on lab experience with Nmap, LetsDefend, and Burp Suite through simulated incident investigations and the PortSwigger Web Security Academy.</p>'+
+        '<div style="margin-top: 18px;">'+
+          '<a href="ARS_UDHAYAN_Resume.pdf" download="ARS_Udhayan_SOC_Analyst_Resume.pdf" class="btn-resume">'+
+            '<span>📄</span> DOWNLOAD ARS UDHAYAN RESUME (PDF)'+
+          '</a>'+
+        '</div>';
+    }
+  },
+  {
+    id: 'skills', label: 'SKILLS', angle: 45, status: 'ONLINE',
+    build: function(){
+      var groups = [
+        ['SOC &amp; SIEM Operations', ['Wazuh SIEM', 'Sophos EDR', 'Alert Investigation', 'Incident Triage', 'MITRE ATT&CK', 'IOC Analysis']],
+        ['Network Security &amp; Monitoring', ['Wireshark', 'tcpdump', 'Snort IDS/IPS', 'Firewalls', 'TCP/IP', 'DNS &amp; HTTP/HTTPS']],
+        ['Cloud Security (AWS)', ['IAM', 'VPC', 'EC2 Security Groups', 'S3 Policies', 'CloudTrail', 'CloudWatch', 'AWS CLI']],
+        ['Log Analysis &amp; Forensics', ['Windows Event Viewer', 'Sysmon Logs', 'SIEM Correlation', 'Evidence Collection', 'Timeline Analysis']],
+        ['Vulnerability &amp; Security Tools', ['Nmap', 'Burp Suite', 'Kali Linux', 'Ubuntu', 'Bash Scripting', 'OSINT']]
+      ];
+      var html = '<div class="card-title">Technical Skills Matrix<span class="id">NODE // SKILLS.LOG</span></div>';
+      groups.forEach(function(g){
+        html += '<div class="group-label">' + g[0] + '</div><div class="chiprow">';
+        g[1].forEach(function(s){ html += '<span class="chip">' + s + '</span>'; });
+        html += '</div>';
+      });
+      return html;
+    }
+  },
+  {
+    id: 'training', label: 'TRAINING', angle: 90, status: 'COMPLETE',
+    build: function(){
+      return '<div class="card-title">SOC Training &amp; Security Coverage<span class="id">NODE // TRAINING.LOG</span></div>'+
+        '<div class="entry"><div class="etitle">SOC Monitoring &amp; Endpoint Defense</div>'+
+        '<div class="emeta">COVERAGE: WAZUH SIEM &amp; SOPHOS EDR</div>'+
+        '<p>Hands-on practice configuring SIEM rules, managing Wazuh agents, investigating suspicious endpoint processes, and performing alert triage mapped to MITRE ATT&CK techniques.</p></div>'+
+        '<div class="entry"><div class="etitle">Network Traffic Analysis &amp; Packet Inspection</div>'+
+        '<div class="emeta">COVERAGE: SNORT, WIRESHARK, TCPDUMP</div>'+
+        '<p>Inspecting anomalous PCAPs, decoding protocols (DNS, HTTP, TCP handshakes), and authoring custom Snort detection rules.</p></div>'+
+        '<div class="entry" style="margin-bottom:0"><div class="etitle">Cloud Security &amp; IAM Hardening</div>'+
+        '<div class="emeta">COVERAGE: AWS CLOUD SECURITY</div>'+
+        '<p>Setting up least-privilege IAM policies, auditing VPC flow logs, configuring CloudTrail audit trails, and monitoring CloudWatch alarms.</p></div>';
+    }
+  },
+  {
+    id: 'projects', label: 'PROJECTS', angle: 135, status: 'DEPLOYED',
+    build: function(){
+      return '<div class="card-title">Cybersecurity Projects<span class="id">NODE // PROJECTS.LOG</span></div>'+
+        '<div class="entry"><div class="etitle">1. Wazuh SIEM Security Monitoring &amp; Log Analysis</div>'+
+        '<div class="emeta">TOOLING: WAZUH SIEM, LINUX, WINDOWS LOGS</div>'+
+        '<p>Deployed Wazuh manager and agents to collect, correlate, and analyze system events. Created alerting rules for unauthorized access and suspicious PowerShell activity.</p></div>'+
+        '<div class="entry"><div class="etitle">2. LetsDefend SOC Incident Investigation Labs</div>'+
+        '<div class="emeta">PLATFORM: LETSDEFEND SOC SIMULATION</div>'+
+        '<p>Investigated real-world simulated attacks, performed log correlation, validated false positives vs true threats, and compiled comprehensive incident response dossiers.</p></div>'+
+        '<div class="entry" style="margin-bottom:0"><div class="etitle">3. Network Attack Surface Scanning &amp; Enumeration</div>'+
+        '<div class="emeta">TOOLING: NMAP, KALI LINUX</div>'+
+        '<p>Conducted stealth SYN scans, OS detection, and service banner grabbing to identify exposed vulnerabilities across target network segments.</p></div>';
+    }
+  },
+  {
+    id: 'certs', label: 'CERTS', angle: 180, status: 'VERIFIED',
+    build: function(){
+      var certs = [
+        ['Zscaler', 'Zero Trust Cloud Security'],
+        ['NPTEL', 'Cyber Security and Privacy'],
+        ['Great Learning Academy', 'Types of Cyber Security'],
+        ['TCM Security', 'Linux 100: Fundamentals']
+      ];
+      var html = '<div class="card-title">Verified Certifications<span class="id">NODE // CERTS.LOG</span></div>';
+      certs.forEach(function(c){
+        html += '<div class="entry"><div class="etitle">' + c[1] + '</div><div class="emeta">ISSUER: ' + c[0].toUpperCase() + '</div></div>';
+      });
+      return html;
+    }
+  },
+  {
+    id: 'education', label: 'EDUCATION', angle: 225, status: 'IN PROGRESS',
+    build: function(){
+      return '<div class="card-title">Academic Background<span class="id">NODE // EDU.LOG</span></div>'+
+        '<div class="entry" style="margin-bottom:0">'+
+        '<div class="etitle">B.E. — Computer Science &amp; Engineering (Cyber Security)</div>'+
+        '<div class="emeta">SRI SHANMUGHA COLLEGE OF ENGINEERING AND TECHNOLOGY · 2023–2027</div>'+
+        '<p style="margin-bottom:0">Dedicated degree program blending computer systems architecture, networking, applied cryptography, threat modeling, and defensive cyber operations.</p></div>';
+    }
+  },
+  {
+    id: 'achievements', label: 'ACHIEVEMENTS', angle: 270, status: 'LOGGED',
+    build: function(){
+      return '<div class="card-title">Achievements &amp; Activities<span class="id">NODE // ACHV.LOG</span></div>'+
+        '<div class="entry" style="margin-bottom:0">'+
+        '<div class="etitle">CDACINDIA Bug Bounty Challenge 2026 — Bengaluru</div>'+
+        '<div class="emeta">PARTICIPANT // CYBER FORENSICS &amp; OS SECURITY</div>'+
+        '<p style="margin-bottom:0">Explored low-level kernel security, memory forensics, and applied vulnerability discovery alongside national-level cybersecurity practitioners.</p></div>';
+    }
+  },
+  {
+    id: 'contact', label: 'CONTACT', angle: 315, status: 'ONLINE',
+    build: function(){
+      var opName = (typeof registeredOperatorName !== 'undefined' && registeredOperatorName) ? registeredOperatorName : '';
+      return '<div class="card-title">Contact &amp; SOC Transmission<span class="id">NODE // CONTACT.LOG</span></div>'+
+        '<p>Based in Cuddalore, Tamil Nadu, India. Open to SOC L1 Analyst, Security Operations, and Cyber Forensics roles.</p>'+
+        '<a class="linkline" href="mailto:chandruudhayan@gmail.com"><span class="k">EMAIL</span><span class="v">chandruudhayan@gmail.com</span></a>'+
+        '<a class="linkline" href="tel:+918754334843"><span class="k">PHONE</span><span class="v">+91 87543 34843</span></a>'+
+        '<a class="linkline" target="_blank" rel="noopener" href="https://linkedin.com/in/ars-udhayan-0783b7294"><span class="k">LINKEDIN</span><span class="v">ars-udhayan</span></a>'+
+        '<a class="linkline" target="_blank" rel="noopener" href="https://github.com/udhayan-ars"><span class="k">GITHUB</span><span class="v">udhayan-ars</span></a>'+
+        '<a class="linkline" href="ARS_UDHAYAN_Resume.pdf" download="ARS_Udhayan_SOC_Analyst_Resume.pdf"><span class="k">RESUME PDF</span><span class="v">download</span></a>'+
+        '<div class="dispatch-box">'+
+          '<div class="dispatch-title mono">⚡ DIRECT SOC DISPATCH TRANSMISSION</div>'+
+          '<div class="dispatch-form">'+
+            '<input type="text" id="dispatchName" class="dispatch-input" placeholder="Your Name / Organization" value="' + (opName ? opName.replace(/"/g, '&quot;') : '') + '" maxlength="60" />'+
+            '<input type="text" id="dispatchContact" class="dispatch-input" placeholder="Email / Phone / Telegram handle" maxlength="80" />'+
+            '<textarea id="dispatchMsg" class="dispatch-input" rows="3" placeholder="Enter dispatch message to ARS Udhayan..." maxlength="1000"></textarea>'+
+            '<button type="button" id="dispatchBtn" class="dispatch-btn">TRANSMIT DISPATCH</button>'+
+            '<div id="dispatchStatus" class="dispatch-status"></div>'+
+          '</div>'+
+        '</div>';
+    }
+  }
+];
+
+var RADIUS = 46;
+NODES.forEach(function(n){
+  var rad = n.angle * Math.PI / 180;
+  n.x = Math.cos(rad) * RADIUS;
+  n.z = Math.sin(rad) * RADIUS;
+  n.visited = false;
+});
+
+/* ============================================================
+   THREE.JS 3D SCENE & CYBER ENVIRONMENT
+   ============================================================ */
+var scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x060b18, 0.0095);
+
+var camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 600);
+var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setClearColor(0x060b18);
+document.getElementById('canvas-wrap').appendChild(renderer.domElement);
+
+/* Ambient & Cyber Lights */
+scene.add(new THREE.AmbientLight(0x16264c, 1.4));
+
+var keyLight = new THREE.DirectionalLight(0x00f0ff, 0.75);
+keyLight.position.set(40, 70, 30);
+scene.add(keyLight);
+
+var purpleLight = new THREE.DirectionalLight(0xa855f7, 0.55);
+purpleLight.position.set(-40, 50, -30);
+scene.add(purpleLight);
+
+/* Deep Cyber Grid Ground */
+var groundGeo = new THREE.PlaneGeometry(500, 500, 1, 1);
+var groundMat = new THREE.MeshStandardMaterial({ color: 0x060f24, roughness: 0.9, metalness: 0.2 });
+var ground = new THREE.Mesh(groundGeo, groundMat);
+ground.rotation.x = -Math.PI / 2;
+scene.add(ground);
+
+var gridPrimary = new THREE.GridHelper(500, 70, 0x00f0ff, 0x172554);
+gridPrimary.position.y = 0.02;
+scene.add(gridPrimary);
+
+/* Central Holographic Hub */
+var hubGroup = new THREE.Group();
+var hubCore = new THREE.Mesh(
+  new THREE.OctahedronGeometry(2.6, 0),
+  new THREE.MeshStandardMaterial({ color: 0x0f2744, emissive: 0x00f0ff, emissiveIntensity: 1.1, roughness: 0.2 })
+);
+hubCore.position.y = 3.6;
+hubGroup.add(hubCore);
+
+var hubRing1 = new THREE.Mesh(
+  new THREE.TorusGeometry(4.2, 0.08, 8, 48),
+  new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.85 })
+);
+hubRing1.rotation.x = Math.PI / 2;
+hubRing1.position.y = 0.1;
+hubGroup.add(hubRing1);
+
+var hubRing2 = new THREE.Mesh(
+  new THREE.TorusGeometry(5.8, 0.06, 8, 48),
+  new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.6 })
+);
+hubRing2.rotation.x = Math.PI / 2;
+hubRing2.position.y = 0.15;
+hubGroup.add(hubRing2);
+
+var hubLight = new THREE.PointLight(0x00f0ff, 2.5, 30);
+hubLight.position.y = 4.5;
+hubGroup.add(hubLight);
+scene.add(hubGroup);
+
+/* Cyber Network Connector Lines */
+NODES.forEach(function(n){
+  var pts = [new THREE.Vector3(0, 0.08, 0), new THREE.Vector3(n.x, 0.08, n.z)];
+  var geo = new THREE.BufferGeometry().setFromPoints(pts);
+  var mat = new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.45 });
+  scene.add(new THREE.Line(geo, mat));
+});
+
+/* Label Sprite Generator */
+function makeLabelSprite(text, colorHex){
+  var c = document.createElement('canvas');
+  c.width = 512; c.height = 128;
+  var ctx = c.getContext('2d');
+  ctx.font = '700 52px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.shadowColor = colorHex; ctx.shadowBlur = 18;
+  ctx.fillStyle = colorHex;
+  ctx.fillText(text, 256, 64);
+  var tex = new THREE.CanvasTexture(c);
+  var mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
+  var spr = new THREE.Sprite(mat);
+  spr.scale.set(9.5, 2.37, 1);
+  return spr;
+}
+
+/* Node Pillars & Holographic Beacons */
+var nodeMeshes = [];
+NODES.forEach(function(n){
+  var group = new THREE.Group();
+  group.position.set(n.x, 0, n.z);
+
+  var base = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.8, 2.2, 0.4, 6),
+    new THREE.MeshStandardMaterial({ color: 0x0b1730, roughness: 0.7, metalness: 0.3 })
+  );
+  base.position.y = 0.2;
+  group.add(base);
+
+  var pillar = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.32, 0.38, 3.8, 6),
+    new THREE.MeshStandardMaterial({ color: 0x102040, emissive: 0x00f0ff, emissiveIntensity: 0.6, roughness: 0.4 })
+  );
+  pillar.position.y = 2.1;
+  group.add(pillar);
+
+  var beacon = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(0.65, 0),
+    new THREE.MeshStandardMaterial({ color: 0x0c2548, emissive: 0x00f0ff, emissiveIntensity: 1.2 })
+  );
+  beacon.position.y = 4.4;
+  group.add(beacon);
+
+  var ringGeo = new THREE.TorusGeometry(3.0, 0.07, 8, 36);
+  var ringMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.75 });
+  var ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 0.08;
+  group.add(ring);
+  n.ring = ring;
+
+  var spr = makeLabelSprite(n.label, '#00f0ff');
+  spr.position.y = 5.8;
+  group.add(spr);
+
+  scene.add(group);
+  nodeMeshes.push({ group: group, beacon: beacon, node: n });
+});
+
+/* Floating Cyber Particles */
+var particleCount = 180;
+var particleGeo = new THREE.BufferGeometry();
+var particlePos = new Float32Array(particleCount * 3);
+for (var p = 0; p < particleCount; p++) {
+  particlePos[p * 3]     = (Math.random() - 0.5) * 180;
+  particlePos[p * 3 + 1] = Math.random() * 26 + 1;
+  particlePos[p * 3 + 2] = (Math.random() - 0.5) * 180;
+}
+particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
+var particleMat = new THREE.PointsMaterial({ color: 0x00f0ff, size: 0.22, transparent: true, opacity: 0.65 });
+var particles = new THREE.Points(particleGeo, particleMat);
+scene.add(particles);
+
+/* ============================================================
+   3D CYBER RECON DRONE MODEL
+   ============================================================ */
+var drone = new THREE.Group();
+
+// Fuselage Carbon Body
+var bodyMat = new THREE.MeshStandardMaterial({ color: 0x0f1c30, roughness: 0.25, metalness: 0.85 });
+var neonCyanMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 1.4 });
+var neonPurpleMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0xa855f7, emissiveIntensity: 1.2 });
+var rotorMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.75 });
+
+// Central Aerodynamic Fuselage
+var coreBody = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.75, 0.45, 8), bodyMat);
+coreBody.position.y = 0.22;
+drone.add(coreBody);
+
+var topCanopy = new THREE.Mesh(new THREE.SphereGeometry(0.48, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), neonCyanMat);
+topCanopy.position.y = 0.42;
+drone.add(topCanopy);
+
+// Sensor Gimbal Ball
+var gimbal = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 12), neonPurpleMat);
+gimbal.position.set(0, 0.05, 0.65);
+drone.add(gimbal);
+
+// Downward Holographic Scanning Cone
+var scanConeGeo = new THREE.ConeGeometry(2.4, 5.0, 16, 1, true);
+var scanConeMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.15, wireframe: true });
+var scanCone = new THREE.Mesh(scanConeGeo, scanConeMat);
+scanCone.position.set(0, -2.5, 0);
+drone.add(scanCone);
+
+// 4 Rotor Arms & Spinning Blades
+var rotorBlades = [];
+var armAngles = [Math.PI / 4, 3 * Math.PI / 4, 5 * Math.PI / 4, 7 * Math.PI / 4];
+armAngles.forEach(function(ang){
+  var armGroup = new THREE.Group();
+  armGroup.rotation.y = ang;
+
+  var arm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.08, 1.4), bodyMat);
+  arm.position.set(0, 0.22, 0.7);
+  armGroup.add(arm);
+
+  var motor = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.2, 12), neonCyanMat);
+  motor.position.set(0, 0.3, 1.35);
+  armGroup.add(motor);
+
+  var blade = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.02, 0.12), rotorMat);
+  blade.position.set(0, 0.42, 1.35);
+  armGroup.add(blade);
+  rotorBlades.push(blade);
+
+  drone.add(armGroup);
+});
+
+// Drone Point Light & Underglow
+var droneLight = new THREE.PointLight(0x00f0ff, 2.2, 14);
+droneLight.position.set(0, 0.6, 0);
+drone.add(droneLight);
+
+drone.position.set(0, 2.2, 12);
+scene.add(drone);
+
+/* ============================================================
+   CONTROLS & PHYSICS
+   ============================================================ */
+var keys = { f: false, b: false, l: false, r: false };
+window.addEventListener('keydown', function(e){
+  var k = e.key.toLowerCase();
+  if (k === 'w' || e.code === 'ArrowUp') keys.f = true;
+  if (k === 's' || e.code === 'ArrowDown') keys.b = true;
+  if (k === 'a' || e.code === 'ArrowLeft') keys.l = true;
+  if (k === 'd' || e.code === 'ArrowRight') keys.r = true;
+  if (k === 'r') resetDronePosition();
+});
+window.addEventListener('keyup', function(e){
+  var k = e.key.toLowerCase();
+  if (k === 'w' || e.code === 'ArrowUp') keys.f = false;
+  if (k === 's' || e.code === 'ArrowDown') keys.b = false;
+  if (k === 'a' || e.code === 'ArrowLeft') keys.l = false;
+  if (k === 'd' || e.code === 'ArrowRight') keys.r = false;
+});
+
+function bindTouch(id, k){
+  var el = document.getElementById(id);
+  if (!el) return;
+  ['touchstart', 'mousedown'].forEach(function(ev){
+    el.addEventListener(ev, function(e){ e.preventDefault(); keys[k] = true; }, { passive: false });
+  });
+  ['touchend', 'touchcancel', 'mouseup', 'mouseleave'].forEach(function(ev){
+    el.addEventListener(ev, function(e){ keys[k] = false; });
+  });
+}
+bindTouch('tc-fwd', 'f');
+bindTouch('tc-back', 'b');
+bindTouch('tc-left', 'l');
+bindTouch('tc-right', 'r');
+
+if ('ontouchstart' in window) {
+  var tc = document.getElementById('touch-controls');
+  if (tc) tc.style.display = 'grid';
+}
+
+var speed = 0, maxSpeed = 0.38, accel = 0.016, friction = 0.014, turnSpeed = 0.042;
+var camTarget = new THREE.Vector3();
+var camPos = new THREE.Vector3(0, 7, 22);
+
+function resetDronePosition(){
+  drone.position.set(0, 2.2, 12);
+  drone.rotation.set(0, 0, 0);
+  speed = 0;
+}
+
+/* ============================================================
+   QUICK-NAV & NODE DRIVING
+   ============================================================ */
+var quicknavEl = document.getElementById('quicknav');
+NODES.forEach(function(n, i){
+  var btn = document.createElement('button');
+  btn.innerHTML = '<span class="num">' + String(i + 1).padStart(2, '0') + '</span> ' + n.label;
+  btn.setAttribute('data-node', n.id);
+  btn.addEventListener('click', function(){ flyToNode(n); });
+  quicknavEl.appendChild(btn);
+});
+
+// Top Nav Buttons
+document.querySelectorAll('.nav-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var targetId = this.getAttribute('data-target');
+    var found = NODES.find(function(n){ return n.id === targetId; });
+    if (found) flyToNode(found);
+  });
+});
+
+function refreshQuicknav(){
+  var btns = quicknavEl.querySelectorAll('button');
+  NODES.forEach(function(n, i){
+    var b = btns[i];
+    if (b) b.classList.toggle('done', !!n.visited);
+  });
+}
+
+function flyToNode(n){
+  var ang = Math.atan2(n.x, n.z);
+  drone.position.x = n.x - Math.sin(ang) * 5.8;
+  drone.position.z = n.z - Math.cos(ang) * 5.8;
+  drone.rotation.y = ang;
+  speed = 0;
+  openCard(n);
+}
+
+/* ============================================================
+   DOSSIER CARD MODAL LOGIC
+   ============================================================ */
+var cardLayer = document.getElementById('card-layer');
+var cardBody = document.getElementById('cardbody');
+var cardTag = document.getElementById('cardtag');
+var cardStatus = document.getElementById('cardstatus');
+var progressVal = document.getElementById('progressval');
+
+function openCard(n){
+  cardBody.innerHTML = n.build();
+  cardTag.textContent = 'NODE // ' + n.label;
+  cardStatus.textContent = 'STATUS: ' + n.status;
+  cardLayer.classList.add('open');
+
+  if (!n.visited) {
+    n.visited = true;
+    var count = NODES.filter(function(x){ return x.visited; }).length;
+    progressVal.textContent = count + ' / ' + NODES.length;
+    n.ring.material.color.set(0xa855f7);
+    refreshQuicknav();
+  }
+
+  if (n.id === 'contact') {
+    initContactForm();
+  }
+}
+
+function closeCard(){
+  cardLayer.classList.remove('open');
+}
+document.getElementById('cardclose').addEventListener('click', closeCard);
+cardLayer.addEventListener('click', function(e){
+  if (e.target === cardLayer) closeCard();
+});
+
+/* ============================================================
+   MINIMAP RENDERING
+   ============================================================ */
+var mmCanvas = document.getElementById('minimap');
+var mmCtx = mmCanvas.getContext('2d');
+var mmScale = 130 / 140;
+
+function drawMinimap(){
+  mmCtx.clearRect(0, 0, 130, 130);
+  mmCtx.fillStyle = 'rgba(6, 12, 28, 0.75)';
+  mmCtx.fillRect(0, 0, 130, 130);
+
+  mmCtx.strokeStyle = 'rgba(0, 240, 255, 0.2)';
+  mmCtx.beginPath();
+  mmCtx.moveTo(65, 0); mmCtx.lineTo(65, 130);
+  mmCtx.moveTo(0, 65); mmCtx.lineTo(130, 65);
+  mmCtx.stroke();
+
+  function proj(x, z){ return [65 + x * mmScale * 0.58, 65 + z * mmScale * 0.58]; }
+
+  NODES.forEach(function(n){
+    var p = proj(n.x, n.z);
+    mmCtx.fillStyle = n.visited ? '#a855f7' : '#00f0ff';
+    mmCtx.beginPath();
+    mmCtx.arc(p[0], p[1], n.visited ? 3.5 : 4, 0, Math.PI * 2);
+    mmCtx.fill();
+  });
+
+  // Drone Indicator on Minimap
+  var dp = proj(drone.position.x, drone.position.z);
+  mmCtx.fillStyle = '#fff';
+  mmCtx.beginPath();
+  mmCtx.arc(dp[0], dp[1], 4.5, 0, Math.PI * 2);
+  mmCtx.fill();
+}
+
+/* ============================================================
+   IDENTITY ENTRY FLOW & TELEMETRY BACKEND
+   ============================================================ */
+var hudVisitorNum = document.getElementById('hudVisitorNum');
+var identityBox = document.getElementById('identityBox');
+var operatorNameInput = document.getElementById('operatorNameInput');
+var enterBtn = document.getElementById('enterBtn');
+var bootError = document.getElementById('bootError');
+var welcomeBanner = document.getElementById('welcome-banner');
+var wbName = document.getElementById('wbName');
+
+var registeredOperatorName = sessionStorage.getItem('ars_cyber_op_name') || '';
+if (registeredOperatorName && operatorNameInput) {
+  operatorNameInput.value = registeredOperatorName;
+}
+
+function formatVisitorCount(num){
+  return '#' + String(num || 0).padStart(4, '0');
+}
+
+function getApiEndpoint(endpoint) {
+  if (typeof window !== 'undefined' && window.location) {
+    if (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '3000' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))) {
+      return 'http://localhost:3000' + endpoint;
+    }
+  }
+  return endpoint;
+}
+
+// Fetch Initial Stats
+var statsUrl = (window.location && window.location.origin && window.location.origin.startsWith('http'))
+  ? (window.location.origin + '/api/stats')
+  : 'http://localhost:3000/api/stats';
+
+fetch(statsUrl)
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    if (d && typeof d.visitorCount === 'number' && hudVisitorNum) {
+      hudVisitorNum.textContent = formatVisitorCount(d.visitorCount);
+    }
+  })
+  .catch(function(err){
+    console.warn('[SOC Stats Warning]', err);
+  });
+
+// Register Visitor on Backend (Telegram & Email notification triggered)
+async function registerVisitorIdentity(name){
+  var cleanName = (name || '').trim() || 'Anonymous Operator';
+  registeredOperatorName = cleanName;
+  try {
+    sessionStorage.setItem('ars_cyber_op_name', cleanName);
+  } catch(e){}
+
+  var url = (window.location && window.location.origin && window.location.origin.startsWith('http'))
+    ? (window.location.origin + '/api/register-visitor')
+    : 'http://localhost:3000/api/register-visitor';
+
+  console.log('[VISITOR DEBUG] NAME:', cleanName);
+  console.log('[VISITOR DEBUG] API URL:', url);
+  console.log('[VISITOR DEBUG] SENDING REQUEST');
+
+  try {
+    var res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name: cleanName,
+        userAgent: navigator.userAgent
+      }),
+      keepalive: true
+    });
+
+    console.log('[VISITOR DEBUG] HTTP STATUS:', res.status);
+    var data = await res.json();
+    console.log('[VISITOR DEBUG] RESPONSE:', data);
+
+    if (data && data.success && data.visitorNumber && hudVisitorNum) {
+      hudVisitorNum.textContent = formatVisitorCount(data.visitorNumber);
+    }
+    console.log('[VISITOR DEBUG] REQUEST COMPLETE');
+    return data;
+  } catch (err) {
+    console.error('[VISITOR DEBUG] REQUEST ERROR:', err);
+    return null;
+  }
+}
+
+// Direct Contact Form Submission
+function initContactForm(){
+  var btn = document.getElementById('dispatchBtn');
+  var statusEl = document.getElementById('dispatchStatus');
+  if (!btn || btn.dataset.bound) return;
+  btn.dataset.bound = 'true';
+
+  btn.addEventListener('click', async function(e){
+    e.preventDefault();
+    var nameVal = (document.getElementById('dispatchName').value || '').trim() || registeredOperatorName || 'Anonymous Dispatcher';
+    var contactVal = (document.getElementById('dispatchContact').value || '').trim();
+    var msgVal = (document.getElementById('dispatchMsg').value || '').trim();
+
+    if (!msgVal) {
+      statusEl.textContent = 'ERR // DISPATCH MESSAGE CANNOT BE EMPTY';
+      statusEl.className = 'dispatch-status err';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'ENCRYPTING & TRANSMITTING…';
+    statusEl.textContent = 'RELAYING TO ARS UDHAYAN SOC CONSOLE…';
+    statusEl.className = 'dispatch-status pending';
+
+    try {
+      var res = await fetch('http://localhost:3000/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: nameVal, contact: contactVal, message: msgVal })
+      });
+      var data = await res.json();
+      if (res.ok && data.success) {
+        statusEl.textContent = 'TRANSMISSION DELIVERED // ACKNOWLEDGED';
+        statusEl.className = 'dispatch-status ok';
+        document.getElementById('dispatchMsg').value = '';
+        btn.textContent = 'DISPATCH TRANSMITTED';
+        setTimeout(function(){
+          btn.disabled = false;
+          btn.textContent = 'TRANSMIT ANOTHER DISPATCH';
+        }, 3500);
+      } else {
+        throw new Error(data.error || 'Relay failure');
+      }
+    } catch (err) {
+      statusEl.textContent = 'ERR // ' + (err.message || 'TRANSMISSION FAILED');
+      statusEl.className = 'dispatch-status err';
+      btn.disabled = false;
+      btn.textContent = 'RETRY TRANSMISSION';
+    }
+  });
+}
+
+// Boot Loading Sequence
+var pct = 0;
+var bootBar = document.getElementById('bootbar');
+var bootPct = document.getElementById('bootpct');
+var boothint = document.getElementById('boothint');
+
+var bootTimer = setInterval(function(){
+  pct += Math.random() * 16 + 8;
+  if (pct >= 100) {
+    pct = 100;
+    clearInterval(bootTimer);
+    bootPct.textContent = 'DRONE MATRIX READY // IDENTIFICATION REQUIRED';
+    identityBox.style.display = 'block';
+    enterBtn.style.display = 'block';
+    boothint.style.display = 'block';
+    if (operatorNameInput) operatorNameInput.focus();
+  } else {
+    bootPct.textContent = 'INITIALIZING DRONE RECON MATRIX… ' + Math.floor(pct) + '%';
+  }
+  bootBar.style.width = pct + '%';
+}, 120);
+
+async function handleEntry(e){
+  if (e && e.preventDefault) e.preventDefault();
+  console.log('[VISITOR DEBUG] REAL ENTER BUTTON CLICKED');
+  var btnEl = document.getElementById('enterBtn');
+  var inputEl = document.getElementById('operatorNameInput');
+  var name = (inputEl ? inputEl.value : '').trim();
+  if (!name) {
+    var bootErr = document.getElementById('bootError');
+    if (bootErr) bootErr.style.display = 'block';
+    if (inputEl) inputEl.focus();
+    return;
+  }
+  var bootErr = document.getElementById('bootError');
+  if (bootErr) bootErr.style.display = 'none';
+
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = 'ACCESSING CYBER WORLD...';
+  }
+
+  // Register on backend
+  registerVisitorIdentity(name);
+
+  // Show Welcome Toast
+  var wbName = document.getElementById('wbName');
+  var welcomeBanner = document.getElementById('welcome-banner');
+  if (wbName) wbName.textContent = name;
+  if (welcomeBanner) {
+    welcomeBanner.classList.add('show');
+    setTimeout(function(){ welcomeBanner.classList.remove('show'); }, 4500);
+  }
+
+  // Transition to 3D World
+  var bootEl = document.getElementById('boot');
+  var cyberNav = document.getElementById('cyber-nav');
+  var hudEl = document.getElementById('hud');
+  if (bootEl) bootEl.classList.add('fade-out');
+  if (cyberNav) cyberNav.classList.add('visible');
+  if (hudEl) hudEl.classList.add('show');
+}
+
+if (enterBtn) {
+  enterBtn.addEventListener('click', handleEntry);
+}
+if (operatorNameInput) {
+  operatorNameInput.addEventListener('keydown', function(e){
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleEntry(e);
+    }
+  });
+}
+
+/* ============================================================
+   CUSTOM CURSOR & PARALLAX
+   ============================================================ */
+var mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+var cursorDot = document.getElementById('cursor');
+var cursorRing = document.getElementById('cursor-ring');
+
+if (!('ontouchstart' in window)) {
+  document.body.classList.add('has-cursor');
+  var ringX = mouseX, ringY = mouseY;
+  window.addEventListener('mousemove', function(e){
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursorDot.style.transform = 'translate3d(' + mouseX + 'px,' + mouseY + 'px,0)';
+  });
+  (function ringLoop(){
+    ringX += (mouseX - ringX) * 0.24;
+    ringY += (mouseY - ringY) * 0.24;
+    cursorRing.style.transform = 'translate3d(' + ringX + 'px,' + ringY + 'px,0)';
+    requestAnimationFrame(ringLoop);
+  })();
+
+  document.addEventListener('mouseover', function(e){
+    if (e.target.closest && e.target.closest('button, a, input, textarea')) {
+      cursorDot.classList.add('hover');
+      cursorRing.classList.add('hover');
+    }
+  });
+  document.addEventListener('mouseout', function(e){
+    if (e.target.closest && e.target.closest('button, a, input, textarea')) {
+      cursorDot.classList.remove('hover');
+      cursorRing.classList.remove('hover');
+    }
+  });
+} else {
+  cursorDot.style.display = 'none';
+  cursorRing.style.display = 'none';
+}
+
+/* ============================================================
+   MAIN ANIMATION LOOP
+   ============================================================ */
+var clock = new THREE.Clock();
+var hoverAngle = 0;
+
+function animate(){
+  requestAnimationFrame(animate);
+  var dt = Math.min(clock.getDelta(), 0.1);
+  var time = clock.getElapsedTime();
+
+  // Drone Hovering & Rotor Spin Physics
+  hoverAngle += dt * 2.8;
+  rotorBlades.forEach(function(b){ b.rotation.y += dt * 38; });
+  scanCone.rotation.y += dt * 1.5;
+
+  // Steering & Propulsion
+  if (keys.f) speed = Math.min(speed + accel, maxSpeed);
+  else if (keys.b) speed = Math.max(speed - accel, -maxSpeed * 0.6);
+  else {
+    if (speed > 0) speed = Math.max(speed - friction, 0);
+    else if (speed < 0) speed = Math.min(speed + friction, 0);
+  }
+
+  if (keys.l) drone.rotation.y += turnSpeed;
+  if (keys.r) drone.rotation.y -= turnSpeed;
+
+  drone.position.x += Math.sin(drone.rotation.y) * speed;
+  drone.position.z += Math.cos(drone.rotation.y) * speed;
+
+  // Drone Tilt on Pitch and Roll
+  drone.position.y = 2.4 + Math.sin(hoverAngle) * 0.22;
+  drone.rotation.z = keys.l ? 0.15 : (keys.r ? -0.15 : 0);
+  drone.rotation.x = speed > 0 ? 0.12 : (speed < 0 ? -0.08 : 0);
+
+  // Hub Core Spin
+  hubCore.rotation.y += dt * 0.8;
+  hubCore.rotation.x += dt * 0.5;
+  hubRing1.rotation.z += dt * 0.4;
+  hubRing2.rotation.z -= dt * 0.3;
+
+  // Node Beacon Float
+  nodeMeshes.forEach(function(nm){
+    nm.beacon.rotation.y += dt * 1.2;
+    nm.beacon.position.y = 4.4 + Math.sin(time * 2 + nm.node.angle) * 0.18;
+
+    // Check proximity to open card automatically
+    var dist = drone.position.distanceTo(new THREE.Vector3(nm.node.x, drone.position.y, nm.node.z));
+    if (dist < 4.2 && !cardLayer.classList.contains('open') && !nm.node.visited) {
+      openCard(nm.node);
+    }
+  });
+
+  // Follow Camera
+  var camDist = 9.2, camHeight = 4.8;
+  camPos.set(
+    drone.position.x - Math.sin(drone.rotation.y) * camDist,
+    drone.position.y + camHeight,
+    drone.position.z - Math.cos(drone.rotation.y) * camDist
+  );
+  camera.position.lerp(camPos, 0.08);
+  camTarget.set(drone.position.x, drone.position.y + 0.6, drone.position.z);
+  camera.lookAt(camTarget);
+
+  // Particles gentle float
+  particles.rotation.y += dt * 0.02;
+
+  drawMinimap();
+  renderer.render(scene, camera);
+}
+
+animate();
+
+// Window Resize Handler
+window.addEventListener('resize', function(){
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+})();
+</script>
+</body>
+</html>
